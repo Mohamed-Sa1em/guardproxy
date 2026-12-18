@@ -1,0 +1,8 @@
+{
+  "allowed_methods": ["GET", "POST", "HEAD"],
+  "blocked_paths": ["/admin"],
+  "blocked_user_agents": ["sqlmap", "nikto"],
+  "blocked_patterns": ["(?i)union\\s+select", "\\.\\./", "(?i)<script"],
+  "max_body_bytes": 1048576,
+  "max_header_bytes": 8192
+}
