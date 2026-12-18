@@ -1,0 +1,15 @@
+services:
+  demoapp:
+    build:
+      context: .
+      target: demoapp
+
+  guardproxy:
+    build:
+      context: .
+      target: proxy
+    command: ["-upstream", "http://demoapp:9000", "-rate", "10", "-burst", "20"]
+    depends_on: [demoapp]
+    ports:
+      - "8080:8080"   # protected entrypoint
+      - "9090:9090"   # /metrics and /healthz
